@@ -1,0 +1,39 @@
+name: market-feed
+
+on:
+  schedule:
+    # Every 30 min, 11:00-23:30 UTC, Mon-Fri. Covers US pre-market, the session,
+    # after-hours, and the runs just before Harbor (21:39 UTC), Sterling (22:00 UTC),
+    # Mantis (22:15 UTC) and Expont (13:45 UTC). GitHub can start scheduled runs
+    # 5-15 minutes late.
+    - cron: "*/30 11-23 * * 1-5"
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: market-feed
+  cancel-in-progress: true
+
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -q requests yfinance pandas
+      - run: python fetch.py
+      - name: Publish to data branch (history kept small with a force-push)
+        run: |
+          cp README.md out/README.md
+          cd out
+          git init -q -b data
+          git config user.name "market-feed-bot"
+          git config user.email "market-feed-bot@users.noreply.github.com"
+          git add -A
+          git commit -q -m "feed $(date -u +%Y-%m-%dT%H:%MZ)"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${{ github.repository }}.git" data
