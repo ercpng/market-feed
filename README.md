@@ -1,7 +1,7 @@
 # market-feed
 
 A near-live US market data feed that any agent can read with no API key and no connector.
-Every 30 minutes on US weekdays (11:00–23:30 UTC, about 10pm–10:30am Sydney), a GitHub workflow pulls fresh data and publishes it to the `data` branch.
+Once a day on US weekdays at 21:07 UTC (8:07am Sydney in summer), just after the US close, a GitHub workflow pulls fresh data and publishes it to the `data` branch. It can also be run by hand at any time (Actions → market-feed → Run workflow).
 
 ## How an agent reads it
 
@@ -14,7 +14,7 @@ curl -s $BASE/relvol_top.csv            # main screen
 curl -s $BASE/history/SPY.csv           # 1y daily OHLCV for EMA maths
 ```
 
-Always check `meta.json` first. If `fetched_at_utc` is more than about 90 minutes old during US hours, or a source shows `"ok": false`, treat that file as stale and fall back to web search, saying so in your report.
+Always check `meta.json` first. If `fetched_at_utc` is from before the most recent US close, or a source shows `"ok": false`, treat that file as stale and fall back to web search, saying so in your report.
 
 ## Files
 
@@ -36,7 +36,7 @@ Each screen comes as `.json` and `.csv`. Columns include close, change %, gap, v
 ## Caveats
 
 - Data comes from TradingView's public scanner and Yahoo Finance (via yfinance). Both are free, unofficial and can change or break without notice. Check `meta.json`.
-- Quotes can be delayed (Yahoo and TradingView are usually real time to 15 minutes behind), and GitHub can start scheduled runs 5–15 minutes late, so data is roughly 15–45 minutes old.
+- Quotes can be delayed (Yahoo and TradingView are usually real time to 15 minutes behind), and GitHub can start scheduled runs 5–15 minutes late, so the data is a snapshot from shortly after the close, unless someone has run it by hand since.
 - This is research data, not financial advice. Check live prices before acting.
 
 To refresh now: Actions tab → market-feed → Run workflow.

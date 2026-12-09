@@ -2,11 +2,11 @@ name: market-feed
 
 on:
   schedule:
-    # Every 30 min, 11:00-23:30 UTC, Mon-Fri. Covers US pre-market, the session,
-    # after-hours, and the runs just before Harbor (21:39 UTC), Sterling (22:00 UTC),
-    # Mantis (22:15 UTC) and Expont (13:45 UTC). GitHub can start scheduled runs
-    # 5-15 minutes late.
-    - cron: "*/30 11-23 * * 1-5"
+    # Once a day, Mon-Fri at 21:07 UTC (8:07am Sydney in summer), just after the
+    # US close, before Harbor (21:39 UTC), Sterling (22:00 UTC) and Mantis (22:15 UTC).
+    # GitHub can start scheduled runs 5-15 minutes late. Run it by hand any time
+    # from the Actions tab.
+    - cron: "7 21 * * 1-5"
   workflow_dispatch: {}
 
 permissions:
