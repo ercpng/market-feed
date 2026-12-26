@@ -1,0 +1,41 @@
+{
+ "fetched_at_utc": "2026-12-26T01:02:42+00:00",
+ "sources": {
+  "relvol_top": {
+   "ok": true,
+   "rows": 100
+  },
+  "momentum_universe": {
+   "ok": true,
+   "rows": 300
+  },
+  "smallcap_premarket": {
+   "ok": true,
+   "rows": 51
+  },
+  "smallcap_relvol": {
+   "ok": true,
+   "rows": 100
+  },
+  "earnings_upcoming": {
+   "ok": true,
+   "rows": 0
+  },
+  "large_caps": {
+   "ok": true,
+   "rows": 300
+  },
+  "benchmarks": {
+   "ok": true,
+   "rows": 19
+  },
+  "history": {
+   "ok": true,
+   "tickers": 258
+  },
+  "macro": {
+   "ok": true,
+   "rows": 9
+  }
+ }
+}
