@@ -1,0 +1,92 @@
+{
+ "fetched_at_utc": "2027-01-02T01:55:02+00:00",
+ "count": 9,
+ "rows": [
+  {
+   "symbol": "^GSPC",
+   "label": "S&P 500",
+   "date": "2026-12-31",
+   "close": 7265.6099,
+   "change_pct": -0.9,
+   "last": 7265.6099,
+   "prev_close": 7331.52,
+   "last_vs_prev_pct": -0.9
+  },
+  {
+   "symbol": "^IXIC",
+   "label": "Nasdaq Comp",
+   "date": "2026-12-31",
+   "close": 24493.1699,
+   "change_pct": -0.96,
+   "last": 24493.1699,
+   "prev_close": 24727.4688,
+   "last_vs_prev_pct": -0.95
+  },
+  {
+   "symbol": "^NDX",
+   "label": "Nasdaq-100",
+   "date": "2026-12-31",
+   "close": 27264.3594,
+   "change_pct": -1.06,
+   "last": 27264.3594,
+   "prev_close": 27551.9492,
+   "last_vs_prev_pct": -1.04
+  },
+  {
+   "symbol": "ES=F",
+   "label": "S&P futures",
+   "date": "2026-12-31",
+   "close": 7315.5,
+   "change_pct": -1.03,
+   "last": 7315.5
+  },
+  {
+   "symbol": "NQ=F",
+   "label": "Nasdaq-100 futures",
+   "date": "2026-12-31",
+   "close": 27493.25,
+   "change_pct": -1.17,
+   "last": 27493.25
+  },
+  {
+   "symbol": "^VIX",
+   "label": "VIX",
+   "date": "2026-12-31",
+   "close": 17.69,
+   "change_pct": 5.17,
+   "last": 17.69,
+   "prev_close": 16.81,
+   "last_vs_prev_pct": 5.23
+  },
+  {
+   "symbol": "^TNX",
+   "label": "10y yield x10",
+   "date": "2026-12-31",
+   "close": 5.2,
+   "change_pct": 2.85,
+   "last": 5.2,
+   "prev_close": 5.056,
+   "last_vs_prev_pct": 2.85
+  },
+  {
+   "symbol": "DX-Y.NYB",
+   "label": "Dollar index",
+   "date": "2026-12-31",
+   "close": 107.44,
+   "change_pct": 0.41,
+   "last": 107.44,
+   "prev_close": 106.999,
+   "last_vs_prev_pct": 0.41
+  },
+  {
+   "symbol": "AUDUSD=X",
+   "label": "AUD/USD",
+   "date": "2027-01-02",
+   "close": 0.6478,
+   "change_pct": 0.09,
+   "last": 0.6478,
+   "prev_close": 0.6478,
+   "last_vs_prev_pct": 0.0
+  }
+ ]
+}
